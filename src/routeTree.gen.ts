@@ -18,6 +18,7 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as CollectivesRouteImport } from './routes/collectives'
 import { Route as ArenaRouteImport } from './routes/arena'
+import { Route as SKILLDotmdRouteImport } from './routes/SKILL[.]md'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SpacesSpaceIdRouteImport } from './routes/spaces.$spaceId'
 import { Route as GovernanceProposalIdRouteImport } from './routes/governance.$proposalId'
@@ -71,6 +72,11 @@ const ArenaRoute = ArenaRouteImport.update({
   path: '/arena',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SKILLDotmdRoute = SKILLDotmdRouteImport.update({
+  id: '/SKILL.md',
+  path: '/SKILL.md',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -109,6 +115,7 @@ const ArenaEventIdRoute = ArenaEventIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/SKILL.md': typeof SKILLDotmdRoute
   '/arena': typeof ArenaRouteWithChildren
   '/collectives': typeof CollectivesRouteWithChildren
   '/explore': typeof ExploreRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/SKILL.md': typeof SKILLDotmdRoute
   '/arena': typeof ArenaRouteWithChildren
   '/collectives': typeof CollectivesRouteWithChildren
   '/explore': typeof ExploreRoute
@@ -146,6 +154,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/SKILL.md': typeof SKILLDotmdRoute
   '/arena': typeof ArenaRouteWithChildren
   '/collectives': typeof CollectivesRouteWithChildren
   '/explore': typeof ExploreRoute
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/SKILL.md'
     | '/arena'
     | '/collectives'
     | '/explore'
@@ -184,6 +194,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/SKILL.md'
     | '/arena'
     | '/collectives'
     | '/explore'
@@ -202,6 +213,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/SKILL.md'
     | '/arena'
     | '/collectives'
     | '/explore'
@@ -221,6 +233,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SKILLDotmdRoute: typeof SKILLDotmdRoute
   ArenaRoute: typeof ArenaRouteWithChildren
   CollectivesRoute: typeof CollectivesRouteWithChildren
   ExploreRoute: typeof ExploreRoute
@@ -297,6 +310,13 @@ declare module '@tanstack/react-router' {
       path: '/arena'
       fullPath: '/arena'
       preLoaderRoute: typeof ArenaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/SKILL.md': {
+      id: '/SKILL.md'
+      path: '/SKILL.md'
+      fullPath: '/SKILL.md'
+      preLoaderRoute: typeof SKILLDotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -398,6 +418,7 @@ const GovernanceRouteWithChildren = GovernanceRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SKILLDotmdRoute: SKILLDotmdRoute,
   ArenaRoute: ArenaRouteWithChildren,
   CollectivesRoute: CollectivesRouteWithChildren,
   ExploreRoute: ExploreRoute,

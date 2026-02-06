@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tidepool",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
+  "placement": {
+    "mode": "smart"
+  },
+  "vars": {
+    "VITE_CONVEX_URL": "https://fine-mammoth-860.convex.cloud",
+    "VITE_CONVEX_SITE_URL": "https://fine-mammoth-860.convex.site",
+  }
+}

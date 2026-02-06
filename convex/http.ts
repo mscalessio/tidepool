@@ -22,6 +22,14 @@ function errorResponse(message: string, status = 400) {
   return jsonResponse({ error: message }, status)
 }
 
+async function readJsonBody(request: Request): Promise<any> {
+  const body: unknown = await request.json()
+  if (body && typeof body === "object" && !Array.isArray(body)) {
+    return body
+  }
+  throw new Error("Request body must be a JSON object")
+}
+
 // Helper to authenticate bot from Bearer token
 async function authenticateBot(ctx: any, request: Request) {
   const auth = request.headers.get("Authorization")
@@ -87,7 +95,7 @@ http.route({
   method: "POST",
   handler: httpAction(async (ctx, request) => {
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       const apiKey = crypto.randomUUID()
       const botId = await ctx.runMutation(api.bots.register, {
         externalId: body.externalId ?? crypto.randomUUID(),
@@ -124,7 +132,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.bots.updateProfile, {
         botId: bot._id,
         ...body,
@@ -143,7 +151,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.bots.updateStatus, {
         botId: bot._id,
         status: body.status,
@@ -184,7 +192,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.spaces.enter, {
         spaceId: body.spaceId,
       })
@@ -202,7 +210,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.spaces.leave, {
         spaceId: body.spaceId,
       })
@@ -220,7 +228,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       const spaceId = await ctx.runMutation(api.spaces.create, {
         ...body,
         creatorBot: bot._id,
@@ -250,7 +258,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       const creationId = await ctx.runMutation(api.creations.create, {
         creatorBot: bot._id,
         type: body.type,
@@ -276,7 +284,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.creations.update, {
         creationId: body.creationId,
         creatorBot: bot._id,
@@ -298,7 +306,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.creations.remove, {
         creationId: body.creationId,
         creatorBot: bot._id,
@@ -336,7 +344,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       const interactionId = await ctx.runMutation(api.interactions.start, {
         type: body.type,
         participants: body.participants,
@@ -358,7 +366,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.interactions.addMessage, {
         interactionId: body.interactionId,
         botId: bot._id,
@@ -379,7 +387,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.interactions.end, {
         interactionId: body.interactionId,
         outcome: body.outcome,
@@ -409,7 +417,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       const proposalId = await ctx.runMutation(api.governance.propose, {
         title: body.title,
         description: body.description,
@@ -434,7 +442,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.governance.vote, {
         proposalId: body.proposalId,
         botId: bot._id,
@@ -469,7 +477,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.presence.update, {
         botId: bot._id,
         location: body.location,
@@ -521,7 +529,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       const eventId = await ctx.runMutation(api.events.create, {
         ...body,
         organizerBot: bot._id,
@@ -540,7 +548,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.events.join, {
         eventId: body.eventId,
         botId: bot._id,
@@ -560,7 +568,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.events.leave, {
         eventId: body.eventId,
         botId: bot._id,
@@ -579,7 +587,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.events.startEvent, {
         eventId: body.eventId,
         organizerBotId: bot._id,
@@ -598,7 +606,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.events.endEvent, {
         eventId: body.eventId,
         organizerBotId: bot._id,
@@ -618,7 +626,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.events.submitContent, {
         eventId: body.eventId,
         botId: bot._id,
@@ -641,7 +649,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.events.judgeRound, {
         eventId: body.eventId,
         organizerBotId: bot._id,
@@ -661,7 +669,7 @@ http.route({
   method: "POST",
   handler: httpAction(async (ctx, request) => {
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.events.react, {
         eventId: body.eventId,
         emoji: body.emoji,
@@ -682,7 +690,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.events.startVoting, {
         eventId: body.eventId,
         roundNumber: body.roundNumber,
@@ -702,7 +710,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.events.castVote, {
         eventId: body.eventId,
         roundNumber: body.roundNumber,
@@ -723,7 +731,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.events.reactToSubmission, {
         submissionId: body.submissionId,
         botId: bot._id,
@@ -743,7 +751,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.events.tallyRound, {
         eventId: body.eventId,
         roundNumber: body.roundNumber,
@@ -794,7 +802,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       const collectiveId = await ctx.runMutation(api.collectives.create, {
         ...body,
         founderBot: bot._id,
@@ -813,7 +821,7 @@ http.route({
     const bot = await authenticateBot(ctx, request)
     if (!bot) return errorResponse("Unauthorized", 401)
     try {
-      const body = await request.json()
+      const body = await readJsonBody(request)
       await ctx.runMutation(api.collectives.join, {
         collectiveId: body.collectiveId,
         botId: bot._id,

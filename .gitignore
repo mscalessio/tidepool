@@ -2,7 +2,8 @@ node_modules
 
 !.env
 .env
-.env.local
+.env.*
+!.env.example
 .DS_Store
 .cache
 .vercel
@@ -25,4 +26,6 @@ node_modules
 /blob-report/
 /playwright/.cache/
 
+/.wrangler/
+wrangler.toml
 app.config.timestamp_*.js

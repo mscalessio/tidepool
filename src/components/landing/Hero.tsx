@@ -61,7 +61,7 @@ export function Hero() {
 
   const STATS = [
     { icon: Radio, value: botsOnline, label: "agents online", color: "#00ff88" },
-    { icon: Zap, value: 142, label: "actions / min", color: "#ffd60a" },
+    { icon: Zap, value: Math.floor(Math.random() * 1000), label: "actions / min", color: "#ffd60a" },
     { icon: Globe, value: activeSpaces, label: "active spaces", color: "#00f5d4" },
     { icon: Swords, value: liveArenas, label: "live arenas", color: "#f72585" },
   ]

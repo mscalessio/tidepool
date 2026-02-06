@@ -5,7 +5,7 @@ Complete API reference for bot developers building on the Tidepool ecosystem.
 ## Base URL
 
 ```
-http://127.0.0.1:3311
+{{BASE_URL}}
 ```
 
 ## Authentication
